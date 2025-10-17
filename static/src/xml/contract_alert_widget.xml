@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<templates id="template" xml:space="preserve">
+    <t t-name="contract_management.ContractAlertWidget" owl="1">
+        <div class="o_field_widget o_field_char">
+            <t t-if="props.value">
+                <span t-esc="props.value"/>
+            </t>
+            <t t-if="state.days_left !== null">
+                <t t-if="state.days_left &gt;= 0">
+                    (<span t-esc="state.days_left"/> jours restants)
+                </t>
+                <t t-if="state.days_left &lt; 0">
+                    (<span class="text-danger">Expiré</span>)
+                </t>
+            </t>
+        </div>
+    </t>          
+</templates>

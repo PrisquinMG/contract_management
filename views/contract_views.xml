@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==========================
+         VUE DE RECHERCHE
+    =========================== -->
+    <record id="view_contract_search" model="ir.ui.view">
+        <field name="name">contract.management.search</field>
+        <field name="model">contract.management</field>
+        <field name="arch" type="xml">
+            <search string="Recherche de contrats">
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="state" />
+                <filter name="filter_alert" string="Proche de fin" domain="[('alert', '=', True)]" />
+            </search>
+        </field>
+    </record>
+
+    <!-- ==========================
+         VUE LISTE
+    =========================== -->
+    <record id="view_contract_list" model="ir.ui.view">
+        <field name="name">contract.management.list</field>
+        <field name="model">contract.management</field>
+        <field name="arch" type="xml">
+            <list string="Contrats" decoration-danger="alert" decoration-muted="state == 'expired'"
+                decoration-success="state == 'active'">
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="start_date" />
+                <field name="end_date" />
+                <field name="service_type" />
+                <field name="state" />
+                <field name="alert" invisible="0" />
+            </list>
+        </field>
+    </record>
+
+    <!-- ==========================
+         VUE FORMULAIRE
+    =========================== -->
+    <record id="view_contract_form" model="ir.ui.view">
+        <field name="name">contract.management.form</field>
+        <field name="model">contract.management</field>
+        <field name="arch" type="xml">
+            <form string="Contrat">
+                <header>
+                    <!-- Bouton Activer -->
+                    <button
+                        name="action_set_active"
+                        string="Activer"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state == 'active'" />
+
+                    <!-- Bouton Marquer expiré -->
+                    <button
+                        name="action_set_expired"
+                        string="Marquer expiré"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state == 'expired'" />
+
+                    <!-- Statut -->
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,active,expired" />
+                </header>
+
+                <sheet>
+                    <group>
+                        <h2>
+                            <field name="name" placeholder="Nom du contrat" />
+                        </h2>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="partner_id" string="Client/Fournisseur" />
+                            <field name="service_type" string="Type de prestation" />
+                        </group>
+                        <group>
+                            <field name="start_date" string="Date de début" />
+                            <field name="end_date" string="Date de fin" />
+                            <field name="alert" widget="boolean_toggle"
+                                readonly="1"
+                                string="Proche de fin" />
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" placeholder="Quelques mots..." />
+                        </page>
+                        <page string="Historique">
+                            <chatter />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ==========================
+         ACTION ET MENU
+    =========================== -->
+    <record id="action_contract_management" model="ir.actions.act_window">
+        <field name="name">Contrats</field>
+        <field name="res_model">contract.management</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p> Gérez ici vos contrats de prestation.<br /> Vous pouvez suivre leur statut et être
+                alerté avant expiration. </p>
+        </field>
+    </record>
+
+</odoo>

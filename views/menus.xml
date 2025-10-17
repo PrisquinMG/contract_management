@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menu principal (racine) -->
+    <menuitem
+        id="menu_contract_root"
+        name="Contrats"
+        sequence="10"
+        web_icon="contract_management,static/description/icon.png"
+    />
+
+    <!-- Sous-menu (ouvre la vue principale de gestion) -->
+    <menuitem
+        id="menu_contract_management"
+        name="Gestion des contrats"
+        parent="menu_contract_root"
+        action="action_contract_management"
+        sequence="20"
+    />
+
+</odoo>
